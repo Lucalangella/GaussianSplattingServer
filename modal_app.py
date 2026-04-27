@@ -434,7 +434,7 @@ def render_frame(pid: str, view_matrix: list[float], fov_y: float, width: int, h
 
 def create_web_app():
     import typing
-    from fastapi import FastAPI, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
+    from fastapi import FastAPI, HTTPException, UploadFile, WebSocket, WebSocketDisconnect, File
     from fastapi.middleware.cors import CORSMiddleware
 
     web_app = FastAPI(title="Gaussian Capture")
@@ -502,7 +502,7 @@ def create_web_app():
         volume.commit()
 
     @web_app.post("/projects/{project_id}/frames")
-    async def upload_frames(project_id: str, files: typing.List[UploadFile]):
+    async def upload_frames(project_id: str, files: typing.List[UploadFile] = File(...)):
         status = _load_status(project_id)
         if status is None:
             raise HTTPException(404, "Project not found")
